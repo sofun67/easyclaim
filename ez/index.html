@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EasyClaim — Claim Your $500.00 Transfer</title>
+<style>
+  :root {
+    --bg: #f3f6fa;
+    --surface: #ffffff;
+    --surface-soft: #f8fafc;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --accent: #059669;
+    --accent-2: #10b981;
+    --accent-soft: #ecfdf5;
+    --accent-border: #a7f3d0;
+    --danger: #dc2626;
+    --shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { min-height: 100%; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+    background:
+      radial-gradient(circle at 50% -10%, rgba(16, 185, 129, 0.09), transparent 55%),
+      var(--bg);
+    color: var(--ink);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  header {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: -0.3px;
+  }
+
+  .logo-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent-2), var(--accent));
+    display: grid;
+    place-items: center;
+    color: white;
+    font-weight: 900;
+    font-size: 17px;
+    box-shadow: 0 6px 14px rgba(5, 150, 105, 0.25);
+  }
+
+  .logo-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    padding: 2px 7px;
+    border-radius: 999px;
+    letter-spacing: 0.2px;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .verified-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    padding: 5px 10px;
+    border-radius: 999px;
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .verified-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent-2);
+  }
+
+  main {
+    max-width: 470px;
+    margin: 0 auto;
+    padding: 22px 18px 96px;
+  }
+
+  .sender-banner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+    border: 1px solid #bbf7d0;
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+
+  .sender-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #0f172a, #334155);
+    display: grid;
+    place-items: center;
+    color: white;
+    font-weight: 700;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  .sender-info { flex: 1; min-width: 0; }
+  .sender-name { font-weight: 700; font-size: 14px; color: var(--ink); }
+  .sender-sub { font-size: 12px; color: var(--accent); font-weight: 600; margin-top: 2px; }
+  .tx-badge {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    background: rgba(255,255,255,0.75);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    padding: 4px 8px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+
+  .card {
+    background: var(--surface);
+    border-radius: 22px;
+    padding: 28px 22px 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    margin-bottom: 18px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .balance-label {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .balance {
+    font-size: 62px;
+    font-weight: 800;
+    letter-spacing: -2px;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 8px;
+    font-variant-numeric: tabular-nums;
+    transition: color 0.3s;
+  }
+
+  .balance .cents { font-size: 30px; color: #94a3b8; font-weight: 700; }
+
+  .balance-sub {
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 22px;
+  }
+
+  #claimBtn {
+    width: 100%;
+    padding: 17px 20px;
+    font-size: 17px;
+    font-weight: 700;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--accent-2), var(--accent));
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 10px 22px rgba(5, 150, 105, 0.28);
+    letter-spacing: -0.1px;
+    transition: transform 0.12s ease, box-shadow 0.2s ease;
+  }
+
+  #claimBtn:hover {
+    box-shadow: 0 12px 26px rgba(5, 150, 105, 0.34);
+  }
+
+  #claimBtn:active {
+    transform: scale(0.99);
+  }
+
+  .timer {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .timer strong {
+    color: var(--danger);
+    font-variant-numeric: tabular-nums;
+  }
+
+  #walletState { display: none; }
+  #walletState.show { display: block; }
+
+  .wallet-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+    text-align: left;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .wallet-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    background: var(--surface-soft);
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .wallet-input-wrap:focus-within {
+    border-color: var(--accent);
+    background: white;
+  }
+
+  .wallet-input-wrap .flag { font-size: 18px; }
+
+  .wallet-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    font-family: inherit;
+    background: transparent;
+    color: var(--ink);
+  }
+
+  .wallet-hint {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 16px;
+    text-align: left;
+    line-height: 1.45;
+  }
+
+  .wallet-submit {
+    width: 100%;
+    padding: 15px 18px;
+    font-size: 15px;
+    font-weight: 700;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent-2), var(--accent));
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(5, 150, 105, 0.25);
+  }
+
+  .wallet-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  .processing { display: none; padding: 10px 0 4px; }
+  .processing.show { display: block; }
+
+  .spinner {
+    width: 42px;
+    height: 42px;
+    border: 4px solid #d1fae5;
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    margin: 0 auto 14px;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .processing-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 14px;
+    min-height: 20px;
+  }
+
+  .progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-2), var(--accent));
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+
+  .progress-pct { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+  .section-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin: 22px 4px 10px;
+  }
+
+  .payout-methods {
+    background: var(--surface);
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+  }
+
+  .method {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 16px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+
+  .method:last-child { border-bottom: none; }
+  .method:hover { background: var(--surface-soft); }
+
+  .method-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-weight: 800;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  .m-usdt { background: #059669; }
+  .m-upi  { background: #ea580c; }
+  .m-bank { background: #334155; }
+
+  .method-info { flex: 1; min-width: 0; text-align: left; }
+  .method-name { font-weight: 600; color: var(--ink); }
+  .method-detail { font-size: 12px; color: var(--muted); margin-top: 1px; }
+
+  .method-radio {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #cbd5e1;
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .method.selected .method-radio {
+    border-color: var(--accent);
+    background: var(--accent);
+  }
+
+  .method.selected .method-radio::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    background: white;
+  }
+
+  .payouts {
+    background: var(--surface);
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+  }
+
+  .payout {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 14px;
+  }
+
+  .payout:last-child { border-bottom: none; }
+
+  .p-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-weight: 700;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .p-info { flex: 1; min-width: 0; text-align: left; }
+  .p-name { font-weight: 600; color: var(--ink); }
+  .p-time { font-size: 12px; color: var(--muted); }
+  .p-amount { font-weight: 700; color: var(--accent); }
+
+  .footnote {
+    text-align: center;
+    font-size: 12px;
+    color: #94a3b8;
+    margin-top: 22px;
+    line-height: 1.55;
+  }
+
+  #msg {
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 12px;
+    min-height: 18px;
+  }
+
+  /* === EASYCLAIM MANAGER CHAT-BUTTON === */
+  .support-widget {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 90;
+    font-family: inherit;
+  }
+
+  .support-box {
+    width: 316px;
+    background: var(--surface);
+    border-radius: 18px;
+    box-shadow: 0 18px 46px rgba(15, 23, 42, 0.22);
+    border: 1px solid var(--line);
+    overflow: hidden;
+    cursor: pointer;
+    user-select: none;
+    transform: translateY(28px) scale(0.93);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+  }
+
+  .support-box.open {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .support-box.open:active {
+    transform: scale(0.985);
+  }
+
+  .support-header {
+    background: linear-gradient(135deg, #065f46, var(--accent));
+    color: white;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .support-avatar-wrap {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+  }
+
+  .support-avatar-wrap img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    background: #0f172a;
+  }
+
+  .support-online-dot {
+    position: absolute;
+    bottom: 1px;
+    right: 1px;
+    width: 11px;
+    height: 11px;
+    background: #34d399;
+    border: 2px solid #065f46;
+    border-radius: 50%;
+    animation: pulseDot 1.7s infinite;
+  }
+
+  @keyframes pulseDot {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.22); }
+  }
+
+  .support-meta { flex: 1; min-width: 0; }
+  .support-name { font-weight: 700; font-size: 14px; line-height: 1.2; }
+  .support-role { font-size: 11px; opacity: 0.9; margin-top: 2px; }
+
+  .support-close {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+    border: none;
+    color: white;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  .support-close:hover { background: rgba(255, 255, 255, 0.3); }
+
+  .support-body {
+    padding: 14px;
+    background: var(--surface-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .support-bubble {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 14px 14px 14px 4px;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: var(--ink);
+    line-height: 1.42;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+  }
+
+  .support-status-note {
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+    min-height: 14px;
+  }
+
+  .support-footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    background: white;
+    border-top: 1px solid var(--line);
+  }
+
+  .support-input {
+    flex: 1;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 8px 12px;
+    font-size: 13px;
+    outline: none;
+    background: var(--surface-soft);
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .support-send {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: var(--accent);
+    color: white;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .support-launcher {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 10px 24px rgba(5, 150, 105, 0.38);
+    cursor: pointer;
+    padding: 0;
+    background: var(--accent);
+    display: none;
+    z-index: 89;
+  }
+
+  .support-launcher.visible { display: block; }
+
+  .support-launcher img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .support-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background: var(--danger);
+    color: white;
+    font-size: 11px;
+    font-weight: 800;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    border: 2px solid white;
+  }
+
+  .confetti {
+    position: fixed;
+    top: -30px;
+    font-size: 24px;
+    z-index: 50;
+    pointer-events: none;
+    animation: fall linear forwards;
+  }
+
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  #chaosLayer {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    display: none;
+    overflow: hidden;
+  }
+
+  #chaosLayer.show { display: block; }
+
+  .vidpop {
+    position: absolute;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    border: 2px solid white;
+    background: black;
+    pointer-events: auto;
+    animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    will-change: transform;
+  }
+
+  .vidpop video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .vidpop .vid-close {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.75);
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    line-height: 1;
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.5); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+  }
+
+  .claimpop {
+    position: absolute;
+    padding: 14px 28px;
+    background: linear-gradient(135deg, var(--accent-2), var(--accent));
+    color: white;
+    font-weight: 800;
+    font-size: 18px;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(5, 150, 105, 0.45);
+    cursor: pointer;
+    pointer-events: auto;
+    animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    letter-spacing: 0.3px;
+    will-change: transform;
+  }
+
+  .notifpop {
+    position: absolute;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 240px;
+    max-width: 320px;
+    font-size: 14px;
+    pointer-events: auto;
+    animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+
+  .notifpop .popup-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent-2), var(--accent));
+    display: grid;
+    place-items: center;
+    color: white;
+    font-weight: 800;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .notifpop .popup-body { flex: 1; min-width: 0; text-align: left; }
+  .notifpop .popup-title { font-weight: 700; color: var(--ink); font-size: 14px; }
+  .notifpop .popup-sub { font-size: 12px; color: var(--muted); }
+
+  .notifpop .close {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    color: var(--muted);
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    border: none;
+  }
+
+  body.shake { animation: shake 0.4s; }
+
+  @keyframes shake {
+    0%, 100% { transform: translate(0, 0); }
+    20% { transform: translate(-4px, 2px); }
+    40% { transform: translate(4px, -2px); }
+    60% { transform: translate(-3px, -1px); }
+    80% { transform: translate(3px, 1px); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-mark">E</div>
+    <span>EasyClaim</span>
+    <span class="logo-tag">PAYOUTS</span>
+  </div>
+  <div class="header-right">
+    <div class="verified-pill">
+      <span class="verified-dot"></span>
+      <span>Escrow Active</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="sender-banner">
+    <div class="sender-avatar">K</div>
+    <div class="sender-info">
+      <div class="sender-name">King Y. issued $500.00</div>
+      <div class="sender-sub">Direct EasyClaim allocation ready</div>
+    </div>
+    <div class="tx-badge">#EC-84920</div>
+  </div>
+
+  <div class="card">
+    <div class="balance-label">Available to claim</div>
+    <div class="balance" id="balance">$500<span class="cents">.00</span></div>
+    <div class="balance-sub" id="balanceSub">Held on EasyClaim · No claim fee</div>
+
+    <div id="claimState">
+      <button id="claimBtn" type="button">Claim $500 on EasyClaim</button>
+      <div class="timer">Allocation window expires in <strong id="timer">14:59</strong></div>
+    </div>
+
+    <div id="walletState">
+      <div class="wallet-label">Destination USDT (TRC-20) address</div>
+      <div class="wallet-input-wrap" id="walletWrap">
+        <span class="flag">🇮🇳</span>
+        <input class="wallet-input" id="walletInput" type="text" placeholder="Enter T... wallet address" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="wallet-hint">
+        EasyClaim dispatches funds via TRON network after automated compliance &amp; settlement check.
+      </div>
+      <button class="wallet-submit" id="walletSubmit" type="button">Confirm &amp; Release $500</button>
+    </div>
+
+    <div class="processing" id="processing">
+      <div class="spinner"></div>
+      <div class="processing-text" id="processingText">Initializing EasyClaim settlement…</div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-pct" id="progressPct">0%</div>
+    </div>
+  </div>
+
+  <div class="section-title">Payout channel</div>
+  <div class="payout-methods" id="methods">
+    <div class="method selected" data-method="usdt">
+      <div class="method-icon m-usdt">₮</div>
+      <div class="method-info">
+        <div class="method-name">USDT (TRC-20)</div>
+        <div class="method-detail">Crypto wallet · instant release</div>
+      </div>
+      <div class="method-radio"></div>
+    </div>
+    <div class="method" data-method="upi">
+      <div class="method-icon m-upi">₹</div>
+      <div class="method-info">
+        <div class="method-name">UPI / Bank (India)</div>
+        <div class="method-detail">INR settlement · 1–2 business days</div>
+      </div>
+      <div class="method-radio"></div>
+    </div>
+    <div class="method" data-method="bank">
+      <div class="method-icon m-bank">🏦</div>
+      <div class="method-info">
+        <div class="method-name">International Bank</div>
+        <div class="method-detail">SWIFT wire · 2–3 business days</div>
+      </div>
+      <div class="method-radio"></div>
+    </div>
+  </div>
+
+  <div class="section-title">Recent EasyClaim dispatches</div>
+  <div class="payouts" id="payouts"></div>
+
+  <div class="footnote">
+    EasyClaim Settlement Desk · Automated 24h queue<br>
+    Protected by standard transfer verification
+  </div>
+
+  <div id="msg"></div>
+</main>
+
+<!-- ОНЛАЙН-МЕНЕДЖЕР КАК СПЛОШНАЯ КНОПКА-ЧАТ -->
+<div class="support-widget">
+  <div class="support-box" id="supportBox" role="button" tabindex="0" aria-label="EasyClaim live specialist">
+    <div class="support-header">
+      <div class="support-avatar-wrap">
+        <!-- ЗАМЕНИ manager.jpg НА ФАЙЛ СВОЕЙ ФОТКИ -->
+        <img src="manager.jpg" alt="EasyClaim Specialist">
+        <span class="support-online-dot"></span>
+      </div>
+      <div class="support-meta">
+        <div class="support-name">Vikram S. · EasyClaim Desk</div>
+        <div class="support-role">Online · Settlement Specialist</div>
+      </div>
+      <button class="support-close" id="supportClose" type="button" title="Minimize">×</button>
+    </div>
+    <div class="support-body">
+      <div class="support-bubble">
+        Hi! Your <strong>$500.00</strong> EasyClaim transfer (#EC-84920) is queued. Click <strong>Claim $500 on EasyClaim</strong> to set your payout address.
+      </div>
+      <div class="support-status-note" id="supportNote"></div>
+    </div>
+    <div class="support-footer">
+      <input class="support-input" id="supportInput" type="text" placeholder="Message EasyClaim support…">
+      <button class="support-send" id="supportSend" type="button">➤</button>
+    </div>
+  </div>
+</div>
+
+<!-- СВЕРНУТАЯ КНОПКА МЕНЕДЖЕРА -->
+<button class="support-launcher" id="supportLauncher" type="button">
+  <img src="manager.jpg" alt="Support">
+  <span class="support-badge">1</span>
+</button>
+
+<!-- ТВОЙ MP3 ФАЙЛ (ЗАМЕНИ sound.mp3 НА СВОЙ ФАЙЛ) -->
+<audio id="trollAudio" src="sound.mp3" preload="auto"></audio>
+
+<div id="chaosLayer"></div>
+
+<script>
+(function () {
+  var btn            = document.getElementById('claimBtn');
+  var msg            = document.getElementById('msg');
+  var timerEl        = document.getElementById('timer');
+  var payoutsEl      = document.getElementById('payouts');
+  var methodsEl      = document.getElementById('methods');
+  var claimState     = document.getElementById('claimState');
+  var walletState    = document.getElementById('walletState');
+  var walletInput    = document.getElementById('walletInput');
+  var walletWrap     = document.getElementById('walletWrap');
+  var walletSubmit   = document.getElementById('walletSubmit');
+  var processing     = document.getElementById('processing');
+  var processingText = document.getElementById('processingText');
+  var progressFill   = document.getElementById('progressFill');
+  var progressPct    = document.getElementById('progressPct');
+  var balanceEl      = document.getElementById('balance');
+  var balanceSub     = document.getElementById('balanceSub');
+  var chaosLayer     = document.getElementById('chaosLayer');
+
+  /* Элементы чат-кнопки и MP3 */
+  var supportBox      = document.getElementById('supportBox');
+  var supportClose    = document.getElementById('supportClose');
+  var supportLauncher = document.getElementById('supportLauncher');
+  var supportInput    = document.getElementById('supportInput');
+  var supportSend     = document.getElementById('supportSend');
+  var supportNote     = document.getElementById('supportNote');
+  var trollAudio      = document.getElementById('trollAudio');
+
+  function triggerChatSound() {
+    trollAudio.loop = false;
+    trollAudio.muted = false;
+    trollAudio.volume = 1.0;
+    try {
+      trollAudio.currentTime = 0;
+    } catch (e) {}
+    var p = trollAudio.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(function (err) {
+        if (err && err.name !== 'NotAllowedError') {
+          supportNote.textContent = 'Check sound.mp3 path';
+        }
+      });
+    }
+  }
+
+  setTimeout(function () {
+    supportBox.classList.add('open');
+  }, 1500);
+
+  supportBox.addEventListener('click', function () {
+    triggerChatSound();
+  });
+
+  supportLauncher.addEventListener('click', function () {
+    supportLauncher.classList.remove('visible');
+    supportBox.classList.add('open');
+    triggerChatSound();
+  });
+
+  supportClose.addEventListener('click', function (e) {
+    e.stopPropagation();
+    supportBox.classList.remove('open');
+    supportLauncher.classList.add('visible');
+    triggerChatSound();
+  });
+
+  function handleFakeChatInteraction(e) {
+    if (e) e.stopPropagation();
+    triggerChatSound();
+    if (supportInput.value.trim()) supportInput.value = '';
+    supportNote.textContent = 'Specialist is reviewing your EasyClaim request…';
+  }
+
+  supportInput.addEventListener('focus', function () {
+    triggerChatSound();
+  });
+
+  supportInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      handleFakeChatInteraction(e);
+    } else {
+      triggerChatSound();
+    }
+  });
+
+  supportSend.addEventListener('click', handleFakeChatInteraction);
+
+  var videos = ['video1.mp4', 'video2.mp4'];
+  var currentVideoIdx = 0;
+  var balance = 500;
+  var trollActive = false;
+  var MAX_VIDEOS = 20;
+  var activeVideos = [];
+
+  /* COUNTDOWN */
+  var secondsLeft = 14 * 60 + 59;
+  setInterval(function () {
+    if (secondsLeft <= 0) secondsLeft = 14 * 60 + 59;
+    secondsLeft--;
+    var m = Math.floor(secondsLeft / 60);
+    var s = secondsLeft % 60;
+    timerEl.textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }, 1000);
+
+  /* METHOD SELECT */
+  methodsEl.addEventListener('click', function (e) {
+    var item = e.target.closest('.method');
+    if (!item) return;
+    var all = methodsEl.querySelectorAll('.method');
+    for (var i = 0; i < all.length; i++) all[i].classList.remove('selected');
+    item.classList.add('selected');
+  });
+
+  /* RECENT PAYOUTS */
+  var names = [
+    ['Jake M.', '#0f766e'], ['Sophie L.', '#be185d'], ['Daniel K.', '#059669'],
+    ['Rahul S.', '#c2410c'], ['Priya N.', '#7e22ce'], ['Amit P.', '#1d4ed8'],
+    ['Noah W.', '#15803d'], ['Ava T.', '#b45309']
+  ];
+
+  function randomPayout() {
+    var n = names[Math.floor(Math.random() * names.length)];
+    return { name: n[0], color: n[1], mins: Math.floor(Math.random() * 55) + 1 };
+  }
+
+  function renderPayouts() {
+    var html = '', used = [];
+    for (var i = 0; i < 4; i++) {
+      var p;
+      do { p = randomPayout(); } while (used.indexOf(p.name) !== -1);
+      used.push(p.name);
+      html += '<div class="payout">' +
+        '<div class="p-avatar" style="background:' + p.color + '">' + p.name.charAt(0) + '</div>' +
+        '<div class="p-info"><div class="p-name">' + p.name + '</div>' +
+        '<div class="p-time">' + p.mins + ' min ago · EasyClaim</div></div>' +
+        '<div class="p-amount">+$500</div></div>';
+    }
+    payoutsEl.innerHTML = html;
+  }
+
+  renderPayouts();
+  setInterval(renderPayouts, 12000);
+
+  /* CASH SOUND */
+  function cashSound() {
+    try {
+      var ctx = new (window.AudioContext || window.webkitAudioContext)();
+      function beep(freq, start, dur, vol) {
+        var o = ctx.createOscillator();
+        var g = ctx.createGain();
+        o.type = 'sine'; o.frequency.value = freq;
+        o.connect(g); g.connect(ctx.destination);
+        g.gain.setValueAtTime(0, ctx.currentTime + start);
+        g.gain.linearRampToValueAtTime(vol, ctx.currentTime + start + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + start + dur);
+        o.start(ctx.currentTime + start); o.stop(ctx.currentTime + start + dur);
+      }
+      beep(880, 0, 0.15, 0.2);
+      beep(1320, 0.1, 0.15, 0.2);
+      beep(1760, 0.2, 0.25, 0.2);
+    } catch (e) {}
+  }
+
+  /* CONFETTI */
+  function confetti() {
+    var emojis = ['💸', '💵', '💰', '🤑'];
+    for (var i = 0; i < 25; i++) {
+      (function () {
+        var el = document.createElement('div');
+        el.className = 'confetti';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.animationDuration = (1.5 + Math.random() * 1.5) + 's';
+        el.style.animationDelay = (Math.random() * 0.5) + 's';
+        document.body.appendChild(el);
+        setTimeout(function () { el.remove(); }, 3500);
+      })();
+    }
+  }
+
+  function randPos(w, h) {
+    var maxX = window.innerWidth  - w - 10;
+    var maxY = window.innerHeight - h - 10;
+    return { x: Math.max(10, Math.random() * maxX), y: Math.max(10, Math.random() * maxY) };
+  }
+
+  /* VIDEO POPUP */
+  function spawnVideoPopup() {
+    if (activeVideos.length >= MAX_VIDEOS) return;
+    var w = 360 + Math.random() * 120;
+    var h = w * 0.65;
+    var pos = randPos(w, h);
+
+    var el = document.createElement('div');
+    el.className = 'vidpop';
+    el.style.left = pos.x + 'px';
+    el.style.top  = pos.y + 'px';
+    el.style.width = w + 'px';
+    el.style.height = h + 'px';
+
+    var v = document.createElement('video');
+    v.src = videos[currentVideoIdx];
+    v.playsInline = true;
+    v.muted = false;
+    v.loop = false;
+    currentVideoIdx = (currentVideoIdx + 1) % videos.length;
+
+    v.addEventListener('ended', function () {
+      try { v.currentTime = 0; v.play().catch(function(){}); } catch (e) {}
+    });
+
+    el.appendChild(v);
+
+    var close = document.createElement('button');
+    close.className = 'vid-close';
+    close.textContent = '×';
+    close.addEventListener('click', function () {
+      v.pause();
+      v.removeAttribute('src');
+      v.load();
+      var idx = activeVideos.indexOf(el);
+      if (idx > -1) activeVideos.splice(idx, 1);
+      el.remove();
+    });
+    el.appendChild(close);
+
+    chaosLayer.appendChild(el);
+    activeVideos.push(el);
+
+    var p = v.play();
+    if (p && p.catch) {
+      p.catch(function () {
+        v.muted = true;
+        v.play().catch(function(){});
+      });
+    }
+  }
+
+  /* CLAIM POPUP */
+  var claimPopCount = 0;
+  function spawnClaimPopup() {
+    if (claimPopCount > 25) return;
+    claimPopCount++;
+
+    var el = document.createElement('button');
+    el.className = 'claimpop';
+    el.textContent = 'EasyClaim $500';
+    var pos = randPos(170, 50);
+    el.style.left = pos.x + 'px';
+    el.style.top  = pos.y + 'px';
+
+    el.addEventListener('click', function (e) {
+      e.stopPropagation();
+      spawnVideoPopup();
+      spawnClaimPopup();
+      growBalance();
+      shake();
+    });
+
+    chaosLayer.appendChild(el);
+  }
+
+  /* NOTIFICATIONS */
+  var popupTexts = [
+    ['EasyClaim completed', 'You received $500'],
+    ['USDT sent', '$500 → TRC-20 wallet'],
+    ['Payment confirmed', 'EasyClaim ledger: confirmed'],
+    ['Payout approved', '$500 is on its way'],
+    ['New transfer', 'King Y. sent you $500'],
+    ['UPI received', '₹41,500 credited'],
+    ['Crypto cashout', '$500 withdrawn'],
+    ['EasyClaim paid!', '+$500.00']
+  ];
+
+  function spawnNotif() {
+    var t = popupTexts[Math.floor(Math.random() * popupTexts.length)];
+    var pos = randPos(280, 66);
+
+    var el = document.createElement('div');
+    el.className = 'notifpop';
+    el.style.left = pos.x + 'px';
+    el.style.top  = pos.y + 'px';
+    el.innerHTML =
+      '<div class="popup-icon">E</div>' +
+      '<div class="popup-body">' +
+        '<div class="popup-title">' + t[0] + '</div>' +
+        '<div class="popup-sub">' + t[1] + '</div>' +
+      '</div>' +
+      '<button class="close">×</button>';
+
+    el.querySelector('.close').addEventListener('click', function () {
+      el.remove();
+    });
+
+    chaosLayer.appendChild(el);
+  }
+
+  /* SHAKE */
+  function shake() {
+    document.body.classList.add('shake');
+    setTimeout(function () { document.body.classList.remove('shake'); }, 400);
+  }
+
+  /* BALANCE */
+  function growBalance() {
+    balance += 500;
+    balanceEl.innerHTML = '$' + balance + '<span class="cents">.00</span>';
+    balanceEl.style.color = '#059669';
+    setTimeout(function () { balanceEl.style.color = '#0f172a'; }, 400);
+  }
+
+  /* rAF JIGGLE */
+  var rafStart = null;
+  function jiggleLoop(ts) {
+    if (!rafStart) rafStart = ts;
+    var t = (ts - rafStart) / 1000;
+    for (var i = 0; i < activeVideos.length; i++) {
+      var el = activeVideos[i];
+      var dx = Math.sin(t * 1.5 + i) * 3;
+      var dy = Math.cos(t * 1.7 + i * 1.3) * 3;
+      var rot = Math.sin(t * 1.2 + i) * 1.2;
+      el.style.transform = 'translate(' + dx + 'px,' + dy + 'px) rotate(' + rot + 'deg)';
+    }
+    requestAnimationFrame(jiggleLoop);
+  }
+  requestAnimationFrame(jiggleLoop);
+
+  /* START CHAOS */
+  function startTroll() {
+    chaosLayer.classList.add('show');
+    if (!trollActive) {
+      trollActive = true;
+      spawnVideoPopup();
+      spawnClaimPopup();
+      spawnNotif();
+      growBalance();
+      setInterval(function () { spawnVideoPopup(); }, 700);
+      setInterval(function () { spawnClaimPopup(); }, 1400);
+      setInterval(function () { spawnNotif(); }, 2200);
+      setInterval(function () {
+        if (Math.random() < 0.35) shake();
+      }, 2000);
+    } else {
+      spawnVideoPopup();
+      spawnClaimPopup();
+      spawnNotif();
+      growBalance();
+    }
+  }
+
+  /* PROCESSING */
+  function runProcessing(steps, onDone) {
+    claimState.style.display = 'none';
+    walletState.classList.remove('show');
+    processing.classList.add('show');
+    var i = 0;
+    function step() {
+      if (i >= steps.length) {
+        if (onDone) onDone();
+        return;
+      }
+      var s = steps[i++];
+      processingText.textContent = s.text;
+      progressFill.style.width = s.pct + '%';
+      progressPct.textContent = s.pct + '%';
+      setTimeout(step, s.delay);
+    }
+    setTimeout(step, 300);
+  }
+
+  /* CLICK 1 */
+  btn.addEventListener('click', function () {
+    claimState.style.display = 'none';
+    walletState.classList.add('show');
+    setTimeout(function () { walletInput.focus(); }, 50);
+  });
+
+  /* SUBMIT */
+  walletSubmit.addEventListener('click', function () {
+    var val = walletInput.value.trim();
+    if (val.length < 5) {
+      walletWrap.style.borderColor = '#dc2626';
+      walletInput.focus();
+      return;
+    }
+    walletSubmit.disabled = true;
+    cashSound();
+    confetti();
+
+    var steps = [
+      { pct: 10, text: 'Validating wallet address…', delay: 900 },
+      { pct: 25, text: 'Connecting to TRON network…', delay: 1100 },
+      { pct: 40, text: 'Checking AML compliance…', delay: 1000 },
+      { pct: 55, text: 'Verifying settlement routing…', delay: 1100 },
+      { pct: 70, text: 'Confirming EasyClaim node…', delay: 1000 },
+      { pct: 85, text: 'Securing funds…', delay: 1100 },
+      { pct: 99, text: 'Finalizing EasyClaim payout…', delay: 900 }
+    ];
+
+    runProcessing(steps, function () {
+      processingText.textContent = 'Almost there…';
+      setTimeout(function () {
+        processingText.textContent = 'Verifying…';
+        setTimeout(function () {
+          processing.classList.remove('show');
+          balanceSub.textContent = 'EasyClaim payout approved';
+          startTroll();
+        }, 1200);
+      }, 1500);
+    });
+  });
+})();
+</script>
+</body>
+</html>
